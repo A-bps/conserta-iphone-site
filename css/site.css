@@ -308,3 +308,6 @@ em{color:#64a8ff}
  body.in-h3d .wa{opacity:0;pointer-events:none;transform:scale(.8)}
  .wa{transition:opacity .3s,transform .3s}}
 @media(max-width:768px){.h3d-top .lgw{display:none}}
+/* iPhone/Safari: com a barra recolhida a tela fica maior que 100svh; a abertura precisa cobrir a altura MAIOR (lvh) para o vídeo de baixo não aparecer */
+.h3d-st{height:100vh;height:100lvh}
+.stage{height:100vh;height:100lvh}
