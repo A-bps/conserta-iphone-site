@@ -311,3 +311,5 @@ em{color:#64a8ff}
 /* iPhone/Safari: com a barra recolhida a tela fica maior que 100svh; a abertura precisa cobrir a altura MAIOR (lvh) para o vídeo de baixo não aparecer */
 .h3d-st{height:100vh;height:100lvh}
 .stage{height:100vh;height:100lvh}
+@media(max-width:768px){:root{--bar:calc(100lvh - 100svh)}
+ .h3d-r{bottom:calc(14px + var(--bar,0px))}.h3d-svc{bottom:calc(18px + var(--bar,0px))}.h3d-cap{bottom:calc(175px + var(--bar,0px))}}
