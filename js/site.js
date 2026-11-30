@@ -25,7 +25,7 @@ const load=new IntersectionObserver(es=>es.forEach(e=>{const o=atos.find(a=>a.el
  if(e.isIntersecting)kick()}),{rootMargin:'120% 0px'});
 atos.forEach(o=>load.observe(o.el));
 // com a abertura 3D por cima, o vídeo fica no 1º quadro até o 3D terminar de se dissolver (~0,8 tela)
-const OFF=()=>document.querySelector('.h3d')?innerHeight*.8:0;
+const OFF=()=>document.querySelector('.h3d')?innerHeight*.5:0;
 const prog=o=>{const r=o.el.getBoundingClientRect(),f=OFF();return cl((-r.top-f)/(r.height-innerHeight-f))};
 const tx=o=>{o.txs.forEach(x=>{const p=o.p,op=cl((p-x.a)/F)*cl((x.b-p)/F);x.t.style.opacity=op.toFixed(3);x.t.style.transform=`translateY(${((1-cl((p-x.a)/F))*28-(1-cl((x.b-p)/F))*18).toFixed(1)}px)`;x.t.style.visibility=op>0.01?'visible':'hidden'});
  if(o.bar)o.bar.style.height=(o.p*100)+'%'};

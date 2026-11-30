@@ -313,3 +313,6 @@ em{color:#64a8ff}
 .stage{height:100vh;height:100lvh}
 @media(max-width:768px){:root{--bar:calc(100lvh - 100svh)}
  .h3d-r{bottom:calc(14px + var(--bar,0px))}.h3d-svc{bottom:calc(18px + var(--bar,0px))}.h3d-cap{bottom:calc(175px + var(--bar,0px))}}
+/* v9: passagem 3D→vídeo mais curta (300vh; vídeo encosta em 70% da abertura) e faixa de baixo coberta mesmo em navegador embutido (WhatsApp/Instagram), onde lvh não vale */
+.h3d{height:300vh;margin-bottom:-160vh}
+.h3d-st{box-shadow:0 60vh 0 0 #05070d,0 30vh 0 0 #05070d}
