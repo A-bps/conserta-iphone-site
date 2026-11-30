@@ -295,3 +295,16 @@ em{color:#64a8ff}
 @media(max-width:1023px){.h3d-r{left:0;right:0;bottom:clamp(16px,4vh,40px);align-items:center;padding:0 16px}.h3d-r .h3d-card{display:none}.svcs{justify-content:center}}
 @media(max-width:768px){.svcs{display:none}}
 @media(min-width:1024px){.h3d-r .stats div{padding:12px 10px;white-space:nowrap}.h3d-r .stats b{font-size:1.1rem}.h3d-r .stats span{font-size:.72rem}}
+/* ===== v8: abertura no celular ===== */
+@media(max-width:768px){
+ .h3d-top{top:80px;padding:0 18px}
+ .h3d-top .badge{font-size:.74rem;padding:6px 12px;gap:8px}
+ .h3d-top h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin-top:12px}
+ .h3d-top .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+ .h3d-top .btns .btn{justify-content:center;padding:11px 10px;min-height:46px;font-size:.9rem;gap:6px}
+ .h3d-r{bottom:14px;padding:0 14px}
+ .h3d-r .stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ .h3d-r .stats div{padding:10px 8px;text-align:center;white-space:nowrap}.h3d-r .stats b{font-size:1.05rem}.h3d-r .stats span{font-size:.7rem}
+ body.in-h3d .wa{opacity:0;pointer-events:none;transform:scale(.8)}
+ .wa{transition:opacity .3s,transform .3s}}
+@media(max-width:768px){.h3d-top .lgw{display:none}}

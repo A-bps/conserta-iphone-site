@@ -22,10 +22,13 @@ let END_E=.8;
 let cur={ry:-.55,rx:.12,z:innerWidth/innerHeight>1.2?44:78,y:innerWidth/innerHeight>1.2?.4:5.4,x:0,e:1.1},tgt={...cur},pick=null,dirty=true,vis=true,ok=false;
 const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};
 new GLTFLoader().load(sec.dataset.model,g=>{const m=g.scene,b=new THREE.Box3().setFromObject(m);m.position.sub(b.getCenter(new THREE.Vector3()));piv.add(m);ok=true;sec.classList.add('ready');dirty=true;loop()});
+// telas estreitas: o iPhone ocupa exatamente a faixa livre entre o texto de cima e os números de baixo
+function bandPose(){const H=cv.clientHeight,t=sec.querySelector('.h3d-top').getBoundingClientRect(),b=sec.querySelector('.h3d-r').getBoundingClientRect(),top=t.bottom+16,bot=b.top-16,hp=Math.max(120,(bot-top)*.96),z=PH*H/(2*TAN*hp),wpp=2*z*TAN/H;return{z,y:((top+bot)/2-H/2)*wpp}}
+let BP=null;
 function fromScroll(){const b=sec.getBoundingClientRect(),p=cl(-b.top/(b.height-innerHeight));sec.style.setProperty('--p',p.toFixed(3));
- sec.classList.toggle('svc-on',p>.2&&p<.62);sec.classList.toggle('done',p>.9);if((p<=.2||p>=.62)&&pick)setPick(null);
+ sec.classList.toggle('svc-on',p>.2&&p<.62);sec.classList.toggle('done',p>.9);document.body.classList.toggle('in-h3d',p<.25);if((p<=.2||p>=.62)&&pick)setPick(null);
  if(pick)return;const a=sm(cl(p/.7));
- const u=sm(cl(p/.25)),f=cam.aspect<.8?1.3:1,base={ry:-.55+a*(Math.PI+.55),rx:.12*(1-a),z:(cam.aspect>1.2?44-8*u:(78-42*u)*f),y:(cam.aspect>1.2?.4:5.4)*(1-u),x:0,e:1.1},E=endPose(),w=sm(cl((p-.45)/.22));sec.style.setProperty('--w',w.toFixed(3));
+ const u=sm(cl(p/.25)),f=cam.aspect<.8?1.3:1,base={ry:-.55+a*(Math.PI+.55),rx:.12*(1-a),z:(cam.aspect>1.2?44-8*u:(BP||(BP=bandPose())).z+(36*f-BP.z)*u),y:(cam.aspect>1.2?.4:BP.y)*(1-u),x:0,e:1.1},E=endPose(),w=sm(cl((p-.45)/.22));sec.style.setProperty('--w',w.toFixed(3));
  tgt={};for(const k in base)tgt[k]=base[k]+(E[k]-base[k])*w}
 function setPick(k){pick=k;sec.querySelectorAll('.h3d-svc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  sec.querySelectorAll('.h3d-cap').forEach(c=>c.classList.toggle('on',c.dataset.k===k));if(k)tgt={...SV[k],z:SV[k].z*(cam.aspect<.8?1.3:1)};else fromScroll();dirty=true}
@@ -37,6 +40,6 @@ function loop(){if(!vis||!ok)return;let moving=false;
 let running=false;const kick=()=>{if(!running&&vis&&ok){running=true;requestAnimationFrame(loop)}};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(sec);
 addEventListener('scroll',()=>{fromScroll();dirty=true;kick()},{passive:true});
-addEventListener('resize',()=>{size();kick()});
+addEventListener('resize',()=>{BP=null;size();fromScroll();Object.assign(cur,tgt);kick()});
 size();fromScroll();
 window.__h3={cur,endPose,THREE,piv,cam,r,sc,sample(x0,y0,x1,y1){Object.assign(cur,tgt);piv.rotation.set(cur.rx,cur.ry,0);r.toneMappingExposure=cur.e;cam.position.set(cur.x,cur.y,cur.z);cam.lookAt(cur.x,cur.y,0);cam.updateMatrixWorld();r.render(sc,cam);const g=r.getContext(),d=r.getPixelRatio(),W=Math.round((x1-x0)*d),H=Math.round((y1-y0)*d),b=new Uint8Array(W*H*4);g.readPixels(Math.round(x0*d),g.drawingBufferHeight-Math.round(y1*d),W,H,g.RGBA,g.UNSIGNED_BYTE,b);let s=[0,0,0],n=0;for(let i=0;i<b.length;i+=4)if(b[i+3]>200){s[0]+=b[i];s[1]+=b[i+1];s[2]+=b[i+2];n++}return s.map(v=>Math.round(v/n))},snap(){Object.assign(cur,tgt);dirty=true;running=false;kick()},set e(v){END_E=v;fromScroll();dirty=true;kick()}};
